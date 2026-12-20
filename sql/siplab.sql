@@ -88,17 +88,17 @@ CREATE TABLE detail_peminjaman (
 
 -- Petugas  (admin / admin123  dan  petugas1 / petugas123)
 INSERT INTO petugas (id, username, password, nama) VALUES
-(1, 'admin',    SHA2('admin123', 256),    'Administrator Lab'),
-(2, 'petugas1', SHA2('petugas123', 256),  'Budi Petugas');
+(1, 'admin',    SHA2('admin123', 256),    'Afrizal Ghaffar'),
+(2, 'petugas1', SHA2('petugas123', 256),  'Ali Petugas');
 
 -- Anggota (4 mahasiswa, 2 dosen)
 INSERT INTO anggota (id, jenis, nama, no_hp, nomor_induk, asal) VALUES
-(1, 'MAHASISWA', 'Ahmad Fauzi',               '081234567801', '202351001',  'Sistem Informasi'),
-(2, 'MAHASISWA', 'Siti Nurhaliza',            '081234567802', '202351002',  'Sistem Informasi'),
-(3, 'MAHASISWA', 'Budi Santoso',              '081234567803', '202351003',  'Teknik Informatika'),
-(4, 'MAHASISWA', 'Dewi Lestari',              '081234567804', '202351004',  'Teknik Elektro'),
-(5, 'DOSEN',     'Dr. Rina Wulandari, M.Kom.','081234567805', '0601018501', 'Sistem Informasi'),
-(6, 'DOSEN',     'Ir. Hendra Pratama, M.T.',  '081234567806', '0615057802', 'Teknik Elektro');
+(1, 'MAHASISWA', 'Muhammad Afrizal Ghaffar',              '081804117913', '202553101',  'Sistem Informasi'),
+(2, 'MAHASISWA', 'Devi Meylani ',                         '081999502570', '202553102',  'Sistem Informasi'),
+(3, 'MAHASISWA', 'David At Thoriq',                       '081234567803', '202551108',  'Teknik Informatika'),
+(4, 'MAHASISWA', 'Muhammad Adib Rifan',                   '081234567804', '202452040',  'Teknik Elektro'),
+(5, 'DOSEN',     'Dr. Eko Darmanto, S.Kom., M.Cs. MTA.',  '081234567805', '0608047901', 'Sistem Informasi'),
+(6, 'DOSEN',     'Ir. Hendra Pratama, M.T.',              '081234567806', '0615057802', 'Teknik Elektro');
 
 -- Alat (3 elektronik, 3 non-elektronik). Stok = stok saat ini setelah 3 transaksi contoh di bawah.
 INSERT INTO alat (id, jenis, kode, nama, stok) VALUES
