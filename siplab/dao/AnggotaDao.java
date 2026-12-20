@@ -107,7 +107,7 @@ public class AnggotaDao implements Dao<Anggota> {
         if (pakaiJenis) {
             sql.append(" AND a.jenis = ?");
         }
-        sql.append(" ORDER BY a.nama");
+        sql.append(" ORDER BY a.id");
 
         String pola = "%" + (kataKunci == null ? "" : kataKunci.trim()) + "%";
         List<Anggota> hasil = new ArrayList<>();

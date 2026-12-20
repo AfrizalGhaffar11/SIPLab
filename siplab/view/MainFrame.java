@@ -61,7 +61,7 @@ public class MainFrame extends JFrame {
         pasangPintasan();
         pack();
         setLocationRelativeTo(null);
-        buka("beranda");
+        buka("anggota");
     }
 
     // ---------- membangun layar ----------
@@ -83,19 +83,8 @@ public class MainFrame extends JFrame {
         s.add(new Merek());
         s.add(Box.createVerticalStrut(30));
 
-        s.add(seksi("UMUM"));
-        s.add(item("beranda", "Beranda", "Ringkasan dan aturan peminjaman", "beranda"));
-        s.add(Box.createVerticalStrut(14));
         s.add(seksi("MASTER"));
         s.add(item("anggota", "Data Anggota", "Mahasiswa dan dosen", "anggota"));
-        s.add(item("alat", "Data Alat", "Alat elektronik dan non-elektronik", "alat"));
-        s.add(Box.createVerticalStrut(14));
-        s.add(seksi("TRANSAKSI"));
-        s.add(item("peminjaman", "Peminjaman", "Catat peminjaman alat", "pinjam"));
-        s.add(item("pengembalian", "Pengembalian", "Kembalikan alat dan hitung denda", "kembali"));
-        s.add(Box.createVerticalStrut(14));
-        s.add(seksi("LAPORAN"));
-        s.add(item("laporan", "Laporan", "Bukti peminjaman dan rekap periode", "laporan"));
 
         s.add(Box.createVerticalGlue());
         s.add(new KartuPetugas());
@@ -172,7 +161,7 @@ public class MainFrame extends JFrame {
     /** Pintasan Ctrl/Cmd + 1..6 untuk berpindah halaman. */
     private void pasangPintasan() {
         int mask = Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx();
-        String[] urutan = {"beranda", "anggota", "alat", "peminjaman", "pengembalian", "laporan"};
+        String[] urutan = {"anggota"};
         for (int i = 0; i < urutan.length; i++) {
             String kunci = urutan[i];
             String nama = "nav-" + kunci;
@@ -190,14 +179,8 @@ public class MainFrame extends JFrame {
     // ---------- navigasi ----------
 
     private JComponent buat(String kunci) {
-        return switch (kunci) {
-            case "anggota" -> new AnggotaPanel();
-            case "alat" -> new AlatPanel();
-            case "peminjaman" -> new PeminjamanPanel(petugas);
-            case "pengembalian" -> new PengembalianPanel();
-            case "laporan" -> new LaporanPanel();
-            default -> new BerandaPanel();
-        };
+        // Hari 2: baru halaman Anggota. Halaman lain ditambahkan di hari berikutnya.
+        return new AnggotaPanel();
     }
 
     private void buka(String kunci) {
