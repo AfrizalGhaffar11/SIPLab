@@ -80,6 +80,7 @@ public class LoginFrame extends JFrame {
         add(kanan, BorderLayout.CENTER);
         setPreferredSize(new Dimension(900, 540));
 
+        btnLogin.addActionListener(e -> login());
         pfPassword.addActionListener(e -> login());
         btnKeluar.addActionListener(e -> System.exit(0));
         getRootPane().setDefaultButton(btnLogin);
