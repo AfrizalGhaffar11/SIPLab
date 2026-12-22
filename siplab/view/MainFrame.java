@@ -86,6 +86,10 @@ public class MainFrame extends JFrame {
         s.add(seksi("MASTER"));
         s.add(item("anggota", "Data Anggota", "Mahasiswa dan dosen", "anggota"));
         s.add(item("alat", "Data Alat", "Alat elektronik dan non-elektronik", "alat"));
+        s.add(Box.createVerticalStrut(14));
+        s.add(seksi("TRANSAKSI"));
+        s.add(item("peminjaman", "Peminjaman", "Catat peminjaman alat", "pinjam"));
+        s.add(item("pengembalian", "Pengembalian", "Kembalikan alat dan hitung denda", "kembali"));
 
         s.add(Box.createVerticalGlue());
         s.add(new KartuPetugas());
@@ -162,7 +166,7 @@ public class MainFrame extends JFrame {
     /** Pintasan Ctrl/Cmd + 1..6 untuk berpindah halaman. */
     private void pasangPintasan() {
         int mask = Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx();
-        String[] urutan = {"anggota", "alat"};
+        String[] urutan = {"anggota", "alat", "peminjaman", "pengembalian"};
         for (int i = 0; i < urutan.length; i++) {
             String kunci = urutan[i];
             String nama = "nav-" + kunci;
@@ -180,9 +184,11 @@ public class MainFrame extends JFrame {
     // ---------- navigasi ----------
 
     private JComponent buat(String kunci) {
-        // Hari 3: halaman Anggota dan Alat. Halaman lain ditambahkan di hari berikutnya.
+        // Hari 4: Anggota, Alat, Peminjaman, Pengembalian. Laporan ditambahkan di Hari 5.
         return switch (kunci) {
             case "alat" -> new AlatPanel();
+            case "peminjaman" -> new PeminjamanPanel(petugas);
+            case "pengembalian" -> new PengembalianPanel();
             default -> new AnggotaPanel();
         };
     }
