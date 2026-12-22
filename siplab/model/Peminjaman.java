@@ -33,6 +33,11 @@ public class Peminjaman {
         }
     }
 
+    /** Format tampilan nomor transaksi (5 digit, mis. 00010); satu-satunya tempat aturan ini ditulis. */
+    public static String formatNomor(int no) {
+        return String.format("%05d", no);
+    }
+
     public int getNo() {
         return no;
     }

@@ -25,6 +25,7 @@ import siplab.dao.PeminjamanDao;
 import siplab.model.DetailPeminjaman;
 import siplab.model.Peminjaman;
 import siplab.model.StatusPeminjaman;
+import siplab.service.LaporanService;
 import siplab.service.PeminjamanService;
 import siplab.util.Pesan;
 
@@ -33,6 +34,7 @@ public class PengembalianPanel extends JPanel implements Segarkan {
 
     private final PeminjamanDao dao = new PeminjamanDao();
     private final PeminjamanService service = new PeminjamanService();
+    private final LaporanService laporanService = new LaporanService();
     private final List<Peminjaman> data = new ArrayList<>();
 
     private final JComboBox<String> cbStatus = new JComboBox<>(new String[] {"Semua", "DIPINJAM", "KEMBALI"});
@@ -76,12 +78,14 @@ public class PengembalianPanel extends JPanel implements Segarkan {
 
         JButton btnTerpilih = Tema.utama(new JButton("Kembalikan Baris Terpilih"));
         JButton btnSemua = new JButton("Kembalikan Semua");
+        JButton btnBukti = Tema.ghost(new JButton("Lihat Bukti"));
         JPanel tombol = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         tombol.setBorder(BorderFactory.createEmptyBorder(14, 0, 0, 0));
         tombol.add(new JLabel("Tanggal kembali (yyyy-MM-dd):"));
         tombol.add(tfTglKembali);
         tombol.add(btnTerpilih);
         tombol.add(btnSemua);
+        tombol.add(btnBukti);
         tombol.add(lblTotal);
 
         add(filter, BorderLayout.NORTH);
@@ -92,6 +96,7 @@ public class PengembalianPanel extends JPanel implements Segarkan {
         cbStatus.addActionListener(e -> muat());
         btnTerpilih.addActionListener(e -> kembalikan(false));
         btnSemua.addActionListener(e -> kembalikan(true));
+        btnBukti.addActionListener(e -> lihatBukti());
         tabelHeader.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 tampilkanDetail();
@@ -115,7 +120,7 @@ public class PengembalianPanel extends JPanel implements Segarkan {
             data.addAll(hasil);
             modelHeader.setRowCount(0);
             for (Peminjaman p : data) {
-                modelHeader.addRow(new Object[] {String.format("%05d", p.getNo()), p.getTanggal(),
+                modelHeader.addRow(new Object[] {Peminjaman.formatNomor(p.getNo()), p.getTanggal(),
                         p.getAnggota().getNama(), p.getAnggota().getJenis(), p.getJatuhTempo(),
                         p.getTotalUnit(), p.getStatus(), p.getTotalDenda()});
             }
@@ -168,6 +173,19 @@ public class PengembalianPanel extends JPanel implements Segarkan {
             int denda = service.kembalikan(p.getNo(), tgl, idDetail);
             Pesan.info(this, "Pengembalian tersimpan. Denda: " + Ui.rupiah(denda));
             muat();
+        } catch (SQLException | RuntimeException e) {
+            Pesan.galat(this, e);
+        }
+    }
+
+    private void lihatBukti() {
+        Peminjaman p = terpilih();
+        if (p == null) {
+            Pesan.peringatan(this, "Pilih transaksi terlebih dahulu.");
+            return;
+        }
+        try {
+            PreviewLaporanDialog.tampilkanBukti(this, laporanService, p.getNo());
         } catch (SQLException | RuntimeException e) {
             Pesan.galat(this, e);
         }

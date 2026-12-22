@@ -25,6 +25,7 @@ import siplab.model.Anggota;
 import siplab.model.DetailPeminjaman;
 import siplab.model.Peminjaman;
 import siplab.model.Petugas;
+import siplab.service.LaporanService;
 import siplab.service.PeminjamanService;
 import siplab.util.Pesan;
 
@@ -36,6 +37,7 @@ public class PeminjamanPanel extends JPanel implements Segarkan {
     private final AlatDao alatDao = new AlatDao();
     private final PeminjamanDao peminjamanDao = new PeminjamanDao();
     private final PeminjamanService service = new PeminjamanService();
+    private final LaporanService laporanService = new LaporanService();
 
     private Peminjaman draft = new Peminjaman();
 
@@ -185,7 +187,10 @@ public class PeminjamanPanel extends JPanel implements Segarkan {
             int no = service.pinjam(draft);
             reset();
             segarkan();
-            Pesan.info(this, "Peminjaman No. " + String.format("%05d", no) + " berhasil disimpan.");
+            if (Pesan.konfirmasi(this, "Peminjaman No. " + Peminjaman.formatNomor(no)
+                    + " berhasil disimpan.\nTampilkan bukti peminjaman?")) {
+                PreviewLaporanDialog.tampilkanBukti(this, laporanService, no);
+            }
         } catch (SQLException | RuntimeException e) {
             Pesan.galat(this, e);
         }
