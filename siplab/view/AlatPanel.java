@@ -124,17 +124,17 @@ public class AlatPanel extends JPanel implements Segarkan {
         }
     }
 
-    private Alat bacaForm() {
+        private Alat bacaForm() {
         int stok;
         try {
             stok = Integer.parseInt(tfStok.getText().trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Stok harus berupa angka bulat.");
         }
+        if (cbJenis.getSelectedIndex() < 0) {
+            throw new IllegalArgumentException("Pilih jenis alat terlebih dahulu (Elektronik atau Non-elektronik).");
+        }
         if (cbJenis.getSelectedIndex() == 0) {
-            if (cbJenis.getSelectedIndex() < 0) {
-    throw new IllegalArgumentException("Pilih jenis alat terlebih dahulu (Elektronik atau Non-elektronik).");
-}
             return new AlatElektronik(0, tfKode.getText(), tfNama.getText(), stok);
         }
         return new AlatNonElektronik(0, tfKode.getText(), tfNama.getText(), stok);
